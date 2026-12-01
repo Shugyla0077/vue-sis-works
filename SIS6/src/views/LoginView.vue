@@ -51,8 +51,12 @@ function fillDemo(username, password) {
         style="margin-bottom: 16px"
       />
 
-      <a-form layout="vertical" @finish="handleLogin">
-        <a-form-item label="Username" required>
+      <a-form :model="formState" layout="vertical" @finish="handleLogin">
+        <a-form-item
+          label="Username"
+          name="username"
+          :rules="[{ required: true, message: 'Please enter username' }]"
+        >
           <a-input
             v-model:value="formState.username"
             placeholder="Enter username"
@@ -60,7 +64,11 @@ function fillDemo(username, password) {
           />
         </a-form-item>
 
-        <a-form-item label="Password" required>
+        <a-form-item
+          label="Password"
+          name="password"
+          :rules="[{ required: true, message: 'Please enter password' }]"
+        >
           <a-input-password
             v-model:value="formState.password"
             placeholder="Enter password"
